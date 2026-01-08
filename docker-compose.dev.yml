@@ -1,0 +1,67 @@
+name: aralects-curriculum-platform-dev
+
+networks:
+  webnet:
+    driver: bridge
+
+# volumes:
+#   postgres_data:
+
+services:
+  db:
+    image: "postgres:16-alpine"
+    user: postgres
+    environment:
+      POSTGRES_DB: aralects
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test:
+        ["CMD-SHELL", "pg_isready", "-q", "-d", "aralects", "-U", "postgres"]
+      interval: 5s
+      timeout: 4s
+      start_period: 10s
+      retries: 10
+    ports:
+      - "5432:5432"
+    # volumes:
+    #   - postgres_data:/var/lib/postgresql/data
+    networks:
+      - webnet
+
+  backend:
+    env_file:
+      - ./backend/.env
+    build:
+      # args:
+      #   VITE_API_URL: "/"
+      context: .
+      target: dev
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/aralects:/home/aralects/backend/aralects
+      - ./backend/migrations:/home/aralects/backend/migrations
+      - ./backend/alembic.ini:/home/aralects/backend/alembic.ini
+    environment:
+      POSTGRES_SERVER: db
+      ENVIRONMENT: development
+      VITE_API_URL: "/"
+    networks:
+      - webnet
+
+  frontend:
+    build:
+      context: ./frontend
+      # target: production
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend/src:/app/src
+    networks:
+      - webnet

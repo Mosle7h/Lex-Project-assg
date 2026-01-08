@@ -1,0 +1,8 @@
+# [src]
+# include = ["aralects/"]
+
+[environment]
+root = ["./backend"]
+# python = "backend/.venv/bin/python"
+python = "backend/.venv"
+extra-paths = ["./backend/aralects"]

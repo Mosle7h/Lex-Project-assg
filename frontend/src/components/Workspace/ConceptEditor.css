@@ -1,0 +1,505 @@
+/* CKEditor Content Styling */
+/* This file provides proper typography for rich text content within CKEditor */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap");
+@reference "../../custom.css";
+
+/*black, gray, white, blue, purple, red*/
+.black {
+  color: #000000;
+}
+.gray {
+  color: #6f6c6c;
+}
+.blue {
+  color: #61a4eb;
+}
+.purple {
+  color: #603b9d;
+}
+.red {
+  color: #f26b6d;
+}
+.white {
+  color: #ffffff;
+}
+
+.concept-editor-container .ck-content {
+  /* Ensure proper line height and text color for content */
+  line-height: 1.6;
+  color: hsl(var(--foreground));
+}
+
+/* Heading Styles - Following Aralects Design System */
+.concept-editor-container .ck-content h1 {
+  @apply text-heading-1;
+  margin-top: 1rem;
+  margin-bottom: 0.625rem;
+}
+
+.concept-editor-container .ck-content h2 {
+  @apply text-heading-2;
+  margin-top: 1rem;
+  margin-bottom: 0.625rem;
+}
+
+.concept-editor-container .ck-content h3 {
+  @apply text-heading-3;
+  margin-top: 1rem;
+  margin-bottom: 0.625rem;
+}
+
+.concept-editor-container .ck-content h4 {
+  font-size: 1.125rem; /* 18px - heading-2 equivalent */
+  font-weight: 600; /* semibold */
+  line-height: 1.375; /* snug leading */
+  margin-top: 1.25rem;
+  margin-bottom: 0.625rem;
+  color: hsl(var(--foreground));
+}
+
+.concept-editor-container .ck-content h5 {
+  font-size: 1rem; /* 16px - heading-3 equivalent */
+  font-weight: 600; /* semibold */
+  line-height: 1.5; /* normal leading */
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: hsl(var(--foreground));
+}
+
+.formatted ul {
+  margin-left: 2.666em;
+}
+
+/* WHATSAPP DIALOGS */
+
+/* * {
+  box-sizing: border-box;
+} */
+/* body {
+  margin: 0;
+  padding: 0;
+  background: #e5ddd5;
+  min-height: 100vh;
+  font-family: "Nunito", sans-serif;
+} */
+.lesson-content {
+  /* max-width: 800px; */
+  /* margin: 0 auto; */
+  /* padding: 20px; */
+  background: white;
+  /* border-radius: 15px; */
+  /* box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); */
+  /* margin-top: 20px; */
+  /* margin-bottom: 40px; */
+}
+.lesson-header {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+.lesson-header h3 {
+  font-family: "Nunito", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #603b9d;
+  margin: 0;
+  padding: 15px 0;
+  position: relative;
+}
+.lesson-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 2px;
+  background: #603b9d;
+  border-radius: 1px;
+}
+.dialog-container {
+  background: white;
+  border-radius: 12px;
+  margin: 25px 0;
+  padding: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+}
+.dialog-header {
+  background: #603b9d;
+  color: #ffffff;
+  padding: 15px 20px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.dialog-scenario {
+  background: #f8f8ff;
+  border-left: 3px solid #603b9d;
+  padding: 15px 20px;
+  margin: 15px;
+  border-radius: 0 8px 8px 0;
+}
+.dialog-scenario h4 {
+  color: #603b9d;
+  margin: 0 0 12px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.scenario-detail {
+  margin: 8px 0;
+  color: #6f6c6c;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.dialog-conversation {
+  background: #e5ddd5;
+  padding: 20px;
+  margin: 15px;
+  border-radius: 0;
+}
+.dialog-conversation h4 {
+  color: #603b9d;
+  margin: 0 0 15px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-bottom: 1px solid #d0d0d0;
+  padding-bottom: 8px;
+}
+.message {
+  margin: 8px 0;
+  display: flex;
+  flex-direction: column;
+  clear: both;
+}
+.message-sender {
+  align-items: flex-end;
+  font-family: "Noto Sans Arabic", sans-serif;
+}
+.message-receiver {
+  align-items: flex-start;
+  font-family: "Noto Sans Arabic", sans-serif;
+}
+.message-sender .message-bubble {
+  background: #e8f2ff;
+  border-radius: 18px 18px 5px 18px;
+  margin-left: 60px;
+  position: relative;
+  font-family: "Noto Sans Arabic", sans-serif;
+}
+.message-receiver .message-bubble {
+  background: #ffffff;
+  border-radius: 18px 18px 18px 5px;
+  margin-right: 60px;
+  position: relative;
+  font-family: "Noto Sans Arabic", sans-serif;
+}
+.message-bubble {
+  padding: 8px 14px;
+  max-width: 70%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  word-wrap: break-word;
+}
+.speaker {
+  font-size: 11px;
+  color: #603b9d;
+  margin-bottom: 4px;
+  font-weight: 600;
+  padding: 0 14px;
+}
+.message-sender .speaker {
+  text-align: right;
+}
+.message-receiver .speaker {
+  text-align: left;
+}
+.arabic-text {
+  font-family: "Noto Sans Arabic", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #000000;
+  margin: 4px 0;
+  line-height: 1.8;
+}
+.english-text {
+  font-size: 13px;
+  color: #6f6c6c;
+  margin-top: 18px;
+  line-height: 1.3;
+}
+.dialog-separator {
+  margin: 25px 0;
+  text-align: center;
+  position: relative;
+}
+.dialog-separator::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: #d0d0d0;
+}
+/* Responsive Design */
+@media (max-width: 768px) {
+  .lesson-content {
+    margin: 10px;
+    padding: 20px 15px;
+    border-radius: 15px;
+  }
+
+  .lesson-header h3 {
+    font-size: 2rem;
+  }
+
+  .dialog-container {
+    margin: 20px 0;
+  }
+
+  .dialog-scenario,
+  .dialog-conversation {
+    margin: 15px;
+    padding: 15px;
+  }
+
+  .arabic-text {
+    font-size: 18px;
+  }
+
+  .message {
+    padding: 15px;
+  }
+}
+@media (max-width: 480px) {
+  .lesson-header h3 {
+    font-size: 1.8rem;
+  }
+
+  .arabic-text {
+    font-size: 16px;
+  }
+
+  .dialog-scenario,
+  .dialog-conversation {
+    margin: 10px;
+    padding: 12px;
+  }
+}
+/* Tooltip Styles */
+.tooltip-word {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: #603b9d;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 10px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s ease;
+}
+.tooltip-word:hover {
+  color: #603b9d;
+  background-color: rgba(96, 59, 157, 0.1);
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+.tooltip-bubble {
+  position: fixed;
+  background: #fcfcfa;
+  color: #61a4eb;
+  padding: 0;
+  border-radius: 12px;
+  font-size: 13px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  max-width: 320px;
+  min-width: 280px;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.95);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+  font-family: "Nunito", sans-serif;
+  border: 2px solid #f26b6d;
+}
+.tooltip-bubble.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.tooltip-bubble {
+  --arrow-left: 50%;
+}
+.tooltip-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: #f26b6d;
+}
+.tooltip-bubble.arrow-top::after {
+  top: -16px;
+  border-top-color: transparent;
+  border-bottom-color: #f26b6d;
+}
+/* Tooltip Content Styles */
+.tooltip-container {
+  padding: 16px;
+  line-height: 1.2;
+}
+.tooltip-context {
+  font-size: 11px;
+  color: #6f6c6c;
+  margin-bottom: 8px;
+  font-style: italic;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 6px;
+}
+.tooltip-word-main {
+  font-family: "Noto Sans Arabic", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+  color: #61a4eb;
+  direction: rtl;
+}
+.tooltip-section {
+  margin-bottom: 6px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+.tooltip-section:last-child {
+  margin-bottom: 0;
+}
+.tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+  padding: 1px 0;
+}
+.tooltip-label {
+  font-weight: 600;
+  color: #6f6c6c;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-right: 8px;
+  flex-grow: 1;
+}
+.tooltip-value {
+  color: #61a4eb;
+  font-weight: 500;
+  text-align: right;
+  flex-shrink: 0;
+}
+.root-text {
+  font-family: "Noto Sans Arabic", sans-serif;
+  font-size: 14px;
+  color: #61a4eb;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.pattern-text {
+  font-family: "Noto Sans Arabic", sans-serif;
+  font-size: 14px;
+  color: #61a4eb;
+  font-weight: 600;
+}
+.pronunciation-text {
+  font-style: italic;
+  color: #61a4eb;
+  font-weight: 500;
+}
+.meaning-text {
+  color: #61a4eb;
+  font-weight: 500;
+}
+.lemma-text {
+  font-family: "Noto Sans Arabic", sans-serif;
+  color: #61a4eb;
+  font-weight: 600;
+}
+.pos-badge {
+  background: #61a4eb;
+  color: #fcfcfa;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.segmentation-text {
+  font-family: "Noto Sans Arabic", sans-serif;
+  color: #61a4eb;
+  font-weight: 500;
+}
+.meanings-section {
+  border-left: 3px solid #61a4eb;
+  padding-left: 8px;
+  margin-left: 4px;
+}
+.grammar-section {
+  border-left: 3px solid #61a4eb;
+  padding-left: 8px;
+  margin-left: 4px;
+}
+.segmentation-section {
+  border-left: 3px solid #61a4eb;
+  padding-left: 8px;
+  margin-left: 4px;
+}
+.features-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 4px;
+  margin-top: 4px;
+}
+.features-section .tooltip-label {
+  margin-bottom: 3px;
+  display: block;
+}
+.features-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.feature-tag {
+  background: rgba(97, 164, 235, 0.8);
+  color: #ffffff;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+/* Print Styles */
+@media print {
+  body {
+    background: white;
+  }
+
+  .lesson-content {
+    background: white;
+    box-shadow: none;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .dialog-container {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    break-inside: avoid;
+  }
+
+  .tooltip-word {
+    border-bottom: none;
+    cursor: default;
+  }
+
+  .tooltip-bubble {
+    display: none !important;
+  }
+}

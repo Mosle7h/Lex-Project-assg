@@ -1,0 +1,44 @@
+name: aralects-curriculum-platform-prod
+
+networks:
+  webnet:
+    driver: bridge
+
+volumes:
+  postgres_data:
+
+services:
+  db:
+    image: "postgres:16-alpine"
+    user: postgres
+    env_file:
+      - .env.prod
+    healthcheck:
+      test:
+        ["CMD-SHELL", "pg_isready", "-q", "-d", "aralects", "-U", "postgres"]
+      interval: 5s
+      timeout: 4s
+      start_period: 10s
+      retries: 10
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - webnet
+
+  backend:
+    env_file:
+      - .env.prod
+    build:
+      args:
+        VITE_API_URL: "/"
+      context: .
+      target: spa
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "80:8000"
+    environment:
+      POSTGRES_SERVER: db
+    networks:
+      - webnet

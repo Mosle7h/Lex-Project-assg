@@ -1,0 +1,142 @@
+@reference "./styles.css";
+
+/* Design System Utility Classes */
+@utility space-xs { @apply space-y-1; }
+@utility space-sm { @apply space-y-2; }
+@utility space-md { @apply space-y-4; }
+@utility space-lg { @apply space-y-6; }
+@utility space-xl { @apply space-y-8; }
+@utility space-2xl { @apply space-y-12; }
+
+@utility gap-xs { @apply gap-1; }
+@utility gap-sm { @apply gap-2; }
+@utility gap-md { @apply gap-4; }
+@utility gap-lg { @apply gap-6; }
+@utility gap-xl { @apply gap-8; }
+@utility gap-2xl { @apply gap-12; }
+
+/* Typography Hierarchy */
+@utility text-display-1 { @apply text-3xl font-bold leading-tight tracking-tight; }
+@utility text-display-2 { @apply text-2xl font-bold leading-tight; }
+@utility text-heading-1 { @apply text-xl font-semibold leading-tight; }
+@utility text-heading-2 { @apply text-lg font-semibold leading-snug; }
+@utility text-heading-3 { @apply text-base font-semibold; }
+@utility text-body-large { @apply text-base leading-relaxed; }
+@utility text-body { @apply text-sm leading-relaxed; }
+@utility text-caption { @apply text-xs leading-normal; }
+@utility text-overline { @apply text-xs font-medium uppercase tracking-wide; }
+
+/* Surface Variants */
+@utility surface-elevated { 
+  @apply bg-card border border-border shadow-sm; 
+}
+@utility surface-elevated-hover { 
+  @apply surface-elevated hover:shadow-md transition-shadow duration-200; 
+}
+@utility surface-sunken { 
+  @apply bg-muted border border-border; 
+}
+@utility surface-interactive { 
+  @apply surface-elevated-hover cursor-pointer hover:bg-accent/50; 
+}
+
+/* Layout Patterns */
+@utility layout-stack { @apply flex flex-col space-md; }
+@utility layout-stack-sm { @apply flex flex-col space-sm; }
+@utility layout-stack-lg { @apply flex flex-col space-lg; }
+@utility layout-inline { @apply flex items-center gap-md; }
+@utility layout-inline-sm { @apply flex items-center gap-sm; }
+@utility layout-inline-lg { @apply flex items-center gap-lg; }
+@utility layout-center { @apply flex items-center justify-center; }
+@utility layout-between { @apply flex items-center justify-between; }
+@utility layout-grid-2 { @apply grid grid-cols-2 gap-md; }
+@utility layout-grid-3 { @apply grid grid-cols-3 gap-md; }
+@utility layout-grid-auto { @apply grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-md; }
+
+/* Content Patterns */
+@utility content-section { @apply layout-stack surface-elevated p-6 rounded-lg; }
+@utility content-header { @apply layout-between pb-4 border-b border-border; }
+@utility content-footer { @apply layout-between pt-4 border-t border-border; }
+
+/* Interactive States */
+@utility interactive-base { 
+  @apply transition-all duration-200 cursor-pointer; 
+}
+@utility interactive-hover { 
+  @apply interactive-base hover:scale-[1.02] hover:shadow-md; 
+}
+@utility interactive-press { 
+  @apply interactive-base active:scale-[0.98] active:shadow-sm; 
+}
+@utility interactive-focus { 
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2; 
+}
+
+/* Status Colors */
+@utility status-success { @apply bg-success text-success-foreground; }
+@utility status-warning { @apply bg-warning text-warning-foreground; }
+@utility status-error { @apply bg-destructive text-destructive-foreground; }
+@utility status-info { @apply bg-info text-info-foreground; }
+
+@utility status-success-subtle { @apply bg-success/10 text-success border-success/20; }
+@utility status-warning-subtle { @apply bg-warning/10 text-warning border-warning/20; }
+@utility status-error-subtle { @apply bg-destructive/10 text-destructive border-destructive/20; }
+@utility status-info-subtle { @apply bg-info/10 text-info border-info/20; }
+
+
+/* Component Patterns */
+/* Card Variants */
+@utility card-default {
+  @apply surface-elevated p-6 rounded-lg;
+}
+
+@utility card-compact {
+  @apply surface-elevated p-4 rounded-md;
+}
+
+@utility card-highlighted {
+  @apply surface-elevated p-6 rounded-lg ring-2 ring-primary/20 bg-primary/5;
+}
+
+@utility card-interactive {
+  @apply card-default interactive-hover interactive-focus;
+}
+
+/* Form Field Pattern */
+@utility field-group {
+  @apply layout-stack-sm;
+}
+
+@utility field-label {
+  @apply text-heading-3 text-foreground;
+}
+
+@utility field-hint {
+  @apply text-caption text-muted-foreground;
+}
+
+@utility field-error {
+  @apply text-caption text-destructive;
+}
+
+/* Navigation Patterns */
+@utility nav-item {
+  @apply px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200;
+}
+
+@utility nav-item-active {
+  @apply nav-item bg-primary text-primary-foreground;
+}
+
+@utility nav-item-inactive {
+  @apply nav-item text-muted-foreground hover:text-foreground hover:bg-accent;
+}
+
+/* List Patterns */
+@utility list-item {
+  @apply layout-between p-3 border-b border-border last:border-b-0;
+}
+
+@utility list-item-interactive {
+  @apply list-item interactive-hover hover:bg-accent/50;
+} 
