@@ -246,6 +246,26 @@ export const conceptProjectsApi = {
     return response.data;
   },
 };
+// ========== Auth ==========
+export const authApi = {
+  login: async (email: string, password: string) => {
+    const formData = new FormData();
+    formData.append("username", email);
+    formData.append("password", password);
+
+    const response = await apiClient.post("/auth/login", formData, {
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+    });
+
+    return response.data;
+  },
+
+  logout: async () => {
+    await apiClient.post("/auth/logout");
+  },
+};
 
 // ========== Phrase Projects ==========
 export const phraseProjectsApi = {
@@ -419,6 +439,48 @@ export const functionProjectsApi = {
       `/function-project/${id}/export`
     );
     return response.data;
+  },
+};
+
+// ========== Lexicon Projects ==========
+export const lexiconProjectsApi = {
+  list: async (): Promise<ApiResponse<unknown>> => {
+    const response = await apiClient.get<ApiResponse<unknown>>(
+      "/lexicon/projects"
+    );
+    return response.data;
+  },
+
+  get: async (id: string): Promise<ApiResponse<unknown>> => {
+    const response = await apiClient.get<ApiResponse<unknown>>(
+      `/lexicon/projects/${id}`
+    );
+    return response.data;
+  },
+
+  create: async (data: Record<string, unknown>): Promise<ApiResponse<unknown>> => {
+    const response = await apiClient.post<ApiResponse<unknown>>(
+      "/lexicon/projects",
+      data,
+      { headers: { "Content-Type": "application/json" } }
+    );
+    return response.data;
+  },
+
+  update: async (
+    id: string,
+    data: Record<string, unknown>
+  ): Promise<ApiResponse<unknown>> => {
+    const response = await apiClient.put<ApiResponse<unknown>>(
+      `/lexicon/projects/${id}`,
+      data,
+      { headers: { "Content-Type": "application/json" } }
+    );
+    return response.data;
+  },
+
+  delete: async (id: string): Promise<void> => {
+    await apiClient.delete(`/lexicon/projects/${id}`);
   },
 };
 
@@ -763,7 +825,8 @@ export const learningConceptsApi = {
   ): Promise<UpdateLearningConceptResult> => {
     const response = await apiClient.patch<UpdateLearningConceptResult>(
       `/learning-concept/${id}/linked-words`,
-      data
+      data.linked_words,
+      { headers: { "Content-Type": "application/json" } }
     );
     return response.data;
   },
@@ -1094,347 +1157,10 @@ export const sentenceFlagsApi = {
   },
 };
 
-// ========== Sentences ==========
-export const sentencesApi = {
-  list: async (projectId: string): Promise<ListSentencesResult> => {
-    const response = await apiClient.get<ListSentencesResult>(
-      `/sentence/sentences`,
-      {
-        params: { project_id: projectId },
-      }
-    );
-    return response.data;
-  },
-
-  listMinimal: async (
-    projectId: string
-  ): Promise<ListSentencesMinimalResult> => {
-    const response = await apiClient.get<ListSentencesMinimalResult>(
-      `/sentence/sentences/minimal`,
-      {
-        params: { project_id: projectId },
-      }
-    );
-    return response.data;
-  },
-
-  search: async (
-    projectId: string,
-    params: SentenceSearchFilters & {
-      offset?: number;
-      limit?: number | null;
-    }
-  ): Promise<string[]> => {
-    const response = await apiClient.get<{ data: string[] }>(
-      `/sentence/search`,
-      {
-        params: { project_id: projectId, ...params },
-      }
-    );
-    return response.data.data;
-  },
-
-  get: async (id: string): Promise<GetSentenceResult> => {
-    const response = await apiClient.get<GetSentenceResult>(`/sentence/${id}`);
-    return response.data;
-  },
-
-  create: async (data: SentenceCreate): Promise<CreateSentenceResult> => {
-    const response = await apiClient.post<CreateSentenceResult>(
-      "/sentence",
-      data
-    );
-    return response.data;
-  },
-
-  updateTitle: async (
-    id: string,
-    data: SentenceTitleUpdate
-  ): Promise<UpdateSentenceResult> => {
-    const response = await apiClient.patch<UpdateSentenceResult>(
-      `/sentence/${id}/title`,
-      data.title,
-      { headers: { "Content-Type": "application/json" } }
-    );
-    return response.data;
-  },
-
-  updateFlag: async (
-    id: string,
-    data: SentenceFlagUpdate
-  ): Promise<UpdateSentenceResult> => {
-    const response = await apiClient.patch<UpdateSentenceResult>(
-      `/sentence/${id}/flag`,
-      data
-    );
-    return response.data;
-  },
-
-  updateWords: async (
-    id: string,
-    data: SentenceWordsUpdate
-  ): Promise<UpdateSentenceResult> => {
-    const response = await apiClient.patch<UpdateSentenceResult>(
-      `/sentence/${id}/words`,
-      data.words,
-      { headers: { "Content-Type": "application/json" } }
-    );
-    return response.data;
-  },
-
-  updateEnglishVariations: async (
-    id: string,
-    data: SentenceEnglishVariationsUpdate
-  ): Promise<UpdateSentenceResult> => {
-    const response = await apiClient.patch<UpdateSentenceResult>(
-      `/sentence/${id}/english-variations`,
-      data.english_variations,
-      { headers: { "Content-Type": "application/json" } }
-    );
-    return response.data;
-  },
-
-  updateArabicVariations: async (
-    id: string,
-    data: SentenceArabicVariationsUpdate
-  ): Promise<UpdateSentenceResult> => {
-    const response = await apiClient.patch<UpdateSentenceResult>(
-      `/sentence/${id}/arabic-variations`,
-      data.arabic_variations,
-      { headers: { "Content-Type": "application/json" } }
-    );
-    return response.data;
-  },
-
-  updateDialogs: async (
-    id: string,
-    data: SentenceDialogsUpdate
-  ): Promise<UpdateSentenceResult> => {
-    const response = await apiClient.patch<UpdateSentenceResult>(
-      `/sentence/${id}/dialogs`,
-      data.dialogs,
-      { headers: { "Content-Type": "application/json" } }
-    );
-    return response.data;
-  },
-
-  addConceptAssociation: async (
-    data: SentenceConceptAssociationCreate
-  ): Promise<void> => {
-    await apiClient.post(
-      `/sentence/${data.sentence_id}/concepts/${data.concept_id}`,
-      data.frequency,
-      { headers: { "Content-Type": "application/json" } }
-    );
-  },
-
-  updateConceptAssociationFrequency: async (
-    data: SentenceConceptAssociationUpdate
-  ): Promise<void> => {
-    await apiClient.patch(
-      `/sentence/${data.sentence_id}/concepts/${data.concept_id}/frequency`,
-      data.frequency,
-      { headers: { "Content-Type": "application/json" } }
-    );
-  },
-
-  removeConceptAssociation: async (
-    sentenceId: string,
-    conceptId: string
-  ): Promise<void> => {
-    await apiClient.delete(`/sentence/${sentenceId}/concepts/${conceptId}`);
-  },
-
-  delete: async (id: string): Promise<void> => {
-    await apiClient.delete(`/sentence/${id}`);
-  },
-
-  listByWordform: async (
-    projectId: string,
-    wordform: string
-  ): Promise<ListSentencesByWordformResult> => {
-    const response = await apiClient.get<ListSentencesByWordformResult>(
-      `/sentence/sentences/wordform`,
-      {
-        params: { project_id: projectId, wordform },
-      }
-    );
-    return response.data;
-  },
-
-  listBySubgloss: async (
-    projectId: string,
-    subgloss: string
-  ): Promise<ListSentencesBySubglossResult> => {
-    const response = await apiClient.get<ListSentencesBySubglossResult>(
-      `/sentence/sentences/subgloss`,
-      {
-        params: { project_id: projectId, subgloss },
-      }
-    );
-    return response.data;
-  },
-
-  listWithUnmatchedLexemes: async (
-    projectId: string
-  ): Promise<ListSentencesWithUnmatchedLexemesResult> => {
-    const response =
-      await apiClient.get<ListSentencesWithUnmatchedLexemesResult>(
-        `/sentence/sentences/unmatched-lexemes`,
-        {
-          params: { project_id: projectId },
-        }
-      );
-    return response.data;
-  },
-
-  bulkReplaceWordforms: async (
-    projectId: string,
-    sentenceIds: string[],
-    oldWordform: string,
-    newWordform: string
-  ): Promise<ApiResponse<number>> => {
-    const response = await apiClient.post<ApiResponse<number>>(
-      `/sentence/bulk-replace-wordforms`,
-      {
-        project_id: projectId,
-        sentence_ids: sentenceIds,
-        old_wordform: oldWordform,
-        new_wordform: newWordform,
-      }
-    );
-    return response.data;
-  },
-
-  bulkReplaceSubglosses: async (
-    projectId: string,
-    sentenceIds: string[],
-    oldSubgloss: string,
-    newSubgloss: string
-  ): Promise<ApiResponse<number>> => {
-    const response = await apiClient.post<ApiResponse<number>>(
-      `/sentence/bulk-replace-subglosses`,
-      {
-        project_id: projectId,
-        sentence_ids: sentenceIds,
-        old_subgloss: oldSubgloss,
-        new_subgloss: newSubgloss,
-      }
-    );
-    return response.data;
-  },
-};
-
-// ========== AI Graph Search ==========
-export const aiGraphSearchApi = {
-  search: async (
-    nodeType: GraphSearchNodeType,
-    searchTerm: string
-  ): Promise<GraphSearchResponse> => {
-    const response = await apiClient.post<GraphSearchResponse>(
-      `/ai/graph-search`,
-      undefined,
-      { params: { node_type: nodeType, search_term: searchTerm } }
-    );
-    return response.data;
-  },
-};
-
-export const aiAnalyzeApi = {
-  analyze: async (word: string): Promise<AnalyzeResponse> => {
-    const response = await apiClient.post<AnalyzeResponse>(
-      `/ai/analyze`,
-      undefined,
-      { params: { word } }
-    );
-    return response.data;
-  },
-};
-
-export const aiWordformApi = {
-  addWfAnalysisToGraph: async (
-    analysis: Record<string, unknown>,
-    subgloss: string
-  ): Promise<AddWfAnalysisToGraphResult> => {
-    const response = await apiClient.post<AddWfAnalysisToGraphResult>(
-      `/ai/add-wf-analysis-to-graph`,
-      analysis,
-      { params: { subgloss } }
-    );
-    return response.data;
-  },
-};
-
-// ========== Import/Export ==========
-export const importExportApi = {
-  importConcepts: async (
-    projectId: string,
-    csvData: ConceptImportData[]
-  ): Promise<ImportConceptsResult> => {
-    const response = await apiClient.post<ImportConceptsResult>(
-      `/concept-project/${projectId}/import`,
-      {
-        concepts: csvData,
-      }
-    );
-    return response.data;
-  },
-
-  importCsv: async (
-    projectId: string,
-    file: File
-  ): Promise<ImportConceptsResult> => {
-    const formData = new FormData();
-    formData.append("file", file);
-
-    const response = await apiClient.post<ImportConceptsResult>(
-      `/concept-project/${projectId}/import-csv`,
-      formData,
-      {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      }
-    );
-    return response.data;
-  },
-};
-
-// ========== Auth ==========
-export const authApi = {
-  login: async (email: string, password: string): Promise<LoginResult> => {
-    const formData = new FormData();
-    formData.append("username", email);
-    formData.append("password", password);
-    const response = await apiClient.post<LoginResult>(
-      `/auth/login`,
-      formData,
-      {
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-      }
-    );
-    return response.data;
-  },
-
-  logout: async (): Promise<void> => {
-    await apiClient.post<void>(`/auth/logout`);
-  },
-};
-
-// ========== User ==========
-export const userApi = {
-  getUserInfo: async (): Promise<UserInfo> => {
-    const response = await apiClient.get<UserInfo>(`/user/me`);
-    return response.data;
-  },
-};
-
 // ========== Query Keys (re-export for convenience) ==========
 export { queryKeys };
+// ========== Named exports (needed by hooks) ==========
 
-// ========== Default exports ==========
 export default {
   conceptProjects: conceptProjectsApi,
   functionProjects: functionProjectsApi,
@@ -1451,11 +1177,7 @@ export default {
   functionVersions: functionVersionsApi,
   sentenceProjects: sentenceProjectsApi,
   sentenceFlags: sentenceFlagsApi,
-  sentences: sentencesApi,
-  importExport: importExportApi,
   auth: authApi,
-  user: userApi,
-  aiGraphSearch: aiGraphSearchApi,
-  aiAnalyzeApi,
-  aiWordformApi,
 };
+
+

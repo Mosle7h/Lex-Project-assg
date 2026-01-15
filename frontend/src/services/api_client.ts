@@ -2,13 +2,15 @@ import axios, { isAxiosError } from "axios";
 import type { AxiosRequestConfig, AxiosResponse, Method } from "axios";
 
 // API Configuration
-export const apiURL =
-  (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "") +
-  "/api/v1";
+// FIX: do NOT hardcode "/api/v1" into baseURL. That causes "/api/v1/api/v1" when callers also include it.
+// Let baseURL be the backend root (or a proxy like "/api"). Endpoints should include "/api/v1" in the request URL.
+export const apiURL = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
+
+
 
 // Create axios instance with defaults
 const axiosInstance = axios.create({
-  baseURL: apiURL,
+  baseURL:`${apiURL}/api/v1`,
   timeout: 40000, // 40 second timeout
   headers: {
     "Content-Type": "application/json",
@@ -37,6 +39,22 @@ export class AuthenticationError extends Error {
   }
 }
 
+// ---- Active Organization helpers ----
+const ACTIVE_ORG_STORAGE_KEYS = [
+  "active_org_id",
+  "activeOrganizationId",
+  "active_organization_id",
+  "organization_id",
+];
+
+function getActiveOrganizationId(): string | null {
+  for (const key of ACTIVE_ORG_STORAGE_KEYS) {
+    const val = localStorage.getItem(key);
+    if (val && val.trim()) return val.trim();
+  }
+  return null;
+}
+
 // Request interceptor for logging and auth
 axiosInstance.interceptors.request.use(
   (config) => {
@@ -50,6 +68,23 @@ axiosInstance.interceptors.request.use(
         }
       );
     }
+
+    // ---- Attach active organization id (Fix: "No active organization selected") ----
+    const orgId = getActiveOrganizationId();
+        if (orgId) {
+          config.headers = {
+            ...(config.headers as any),
+            "X-Organization-Id": orgId,
+            "X-Active-Organization-Id": orgId,
+          };
+
+          config.params = {
+            ...(config.params as any),
+            organization_id: (config.params as any)?.organization_id ?? orgId,
+          };
+        }
+
+
     return config;
   },
   (error) => {

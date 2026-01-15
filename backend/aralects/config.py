@@ -2,13 +2,13 @@ import logging
 from enum import StrEnum
 from pathlib import Path
 from typing import Annotated
-
+from dotenv import load_dotenv
 from pydantic import AfterValidator, HttpUrl, PostgresDsn, computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 logger = logging.getLogger(__name__)
 
-
+load_dotenv()
 def is_not_empty(value: str) -> str:
     if value == "":
         raise ValueError("Value cannot be empty")

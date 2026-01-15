@@ -13,6 +13,9 @@ from aralects.api.sentence.sentence_flag_router import router as sentence_flag_r
 from aralects.api.sentence.sentence_project_router import router as sentence_project_router
 from aralects.api.sentence.sentence_router import router as sentence_router
 from aralects.api.user.router import router as user_router
+from .lexicon import lexicon_router
+
+
 
 __all__ = [
     "ai_router",

@@ -1,6 +1,5 @@
 import logging
 from typing import Any, AsyncContextManager, Callable, Mapping, Self
-
 import fastapi
 from fastapi import Depends, Request, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -8,7 +7,11 @@ from fastapi.responses import JSONResponse
 
 from aralects.api.ai import ai_router
 from aralects.api.auth import auth_router
-from aralects.api.language_function import function_project_router, language_function_router, level_router
+from aralects.api.language_function import (
+    function_project_router,
+    language_function_router,
+    level_router,
+)
 from aralects.api.language_phrase import (
     language_phrase_router,
     phrase_flag_router,
@@ -24,6 +27,10 @@ from aralects.api.learning_concept import (
 from aralects.api.organization import organization_router
 from aralects.api.sentence import sentence_flag_router, sentence_project_router, sentence_router
 from aralects.api.user import user_router
+
+# ✅ ADD THIS
+from aralects.api.lexicon import lexicon_router
+
 from aralects.errors import UserFacingError, ValidationError
 from aralects.repositories.base import ConstraintViolationError, NotFoundError, NotUniqueError
 from aralects.utils.auth import get_current_user
@@ -53,10 +60,14 @@ class App(fastapi.FastAPI):
         lifespan: Callable[[Self], AsyncContextManager[Mapping[str, Any]]] | None = None,
     ) -> None:
         super().__init__(title="Aralects API", lifespan=lifespan)
+
         self.add_middleware(
             CORSMiddleware,
-            # allow_origins=config.allowed_origins.split(",") if config.has_auth else ["*"],
-            allow_origins=["*"],
+            allow_origins=[
+                "http://localhost:3000",
+                "http://127.0.0.1:3000",
+                "http://0.0.0.0:3000",
+            ],
             allow_credentials=True,
             allow_methods=["*"],
             allow_headers=["*"],
@@ -82,11 +93,14 @@ class App(fastapi.FastAPI):
         self.include_router(organization_router, prefix="/api/v1", dependencies=auth_dependencies)
         self.include_router(ai_router, prefix="/api/v1", dependencies=auth_dependencies)
 
+        # ✅ ADD THIS
+        self.include_router(lexicon_router, prefix="/api/v1", dependencies=auth_dependencies)
+
         # Authless routes
         self.include_router(user_router, prefix="/api/v1")
         self.include_router(auth_router, prefix="/api/v1")
 
-        # # Handle 500s separately to play well with TestClient and allow re-raising in tests
+        # Exception handlers
         self.add_exception_handler(NotFoundError, handle_exceptions)
         self.add_exception_handler(NotUniqueError, handle_exceptions)
         self.add_exception_handler(ConstraintViolationError, handle_exceptions)

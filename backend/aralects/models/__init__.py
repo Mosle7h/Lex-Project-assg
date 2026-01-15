@@ -11,6 +11,8 @@ from .learning_concept import ConceptFlag, ConceptGroup, ConceptProject, Concept
 from .organization import Organization, UserOrganization
 from .sentences import Sentence, SentenceConceptAssociation, SentenceFlag, SentenceProject
 from .user import User
+from .lexicon.model import LexiconProject
+
 
 __all__ = [
     "DBModel",

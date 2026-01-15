@@ -30,7 +30,7 @@ services:
       - .env.prod
     build:
       args:
-        VITE_API_URL: "/"
+        VITE_API_URL: "http://backend:8000"
       context: .
       target: spa
     depends_on:

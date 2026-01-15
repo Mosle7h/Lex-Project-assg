@@ -1,0 +1,4 @@
+# Frontend caches / generated
+frontend/.tanstack
+frontend/node_modules
+frontend/dist

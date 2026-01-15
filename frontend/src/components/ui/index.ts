@@ -8,6 +8,7 @@ export {
   CardHeader,
   CardTitle,
 } from "./card";
+export * from "./LexiconProjectCard";
 export { Input } from "./input";
 export { Textarea } from "./textarea";
 export {

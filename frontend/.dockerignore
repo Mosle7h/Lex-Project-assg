@@ -1,7 +1,9 @@
+# TanStack Router generated files (can have weird perms)
+.tanstack
+# node tooling
 node_modules
-.git
-.gitignore
-*.md
 dist
-.vscode
-.cursorrules
+build
+.vite
+# misc
+.DS_Store

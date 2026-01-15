@@ -12,10 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SentenceProjectsIndexRouteImport } from './routes/sentence-projects/index'
 import { Route as PhraseProjectsIndexRouteImport } from './routes/phrase-projects/index'
+import { Route as LexiconProjectsIndexRouteImport } from './routes/lexicon-projects/index'
 import { Route as FunctionProjectsIndexRouteImport } from './routes/function-projects/index'
 import { Route as ConceptProjectsIndexRouteImport } from './routes/concept-projects/index'
 import { Route as SentenceProjectsProjectIdRouteImport } from './routes/sentence-projects/$projectId'
 import { Route as PhraseProjectsProjectIdRouteImport } from './routes/phrase-projects/$projectId'
+import { Route as LexiconProjectsProjectIdRouteImport } from './routes/lexicon-projects/$projectId'
 import { Route as FunctionProjectsProjectIdRouteImport } from './routes/function-projects/$projectId'
 import { Route as DocsImportRouteImport } from './routes/docs.import'
 import { Route as ConceptProjectsProjectIdRouteImport } from './routes/concept-projects/$projectId'
@@ -33,6 +35,11 @@ const SentenceProjectsIndexRoute = SentenceProjectsIndexRouteImport.update({
 const PhraseProjectsIndexRoute = PhraseProjectsIndexRouteImport.update({
   id: '/phrase-projects/',
   path: '/phrase-projects/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LexiconProjectsIndexRoute = LexiconProjectsIndexRouteImport.update({
+  id: '/lexicon-projects/',
+  path: '/lexicon-projects/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FunctionProjectsIndexRoute = FunctionProjectsIndexRouteImport.update({
@@ -56,6 +63,12 @@ const PhraseProjectsProjectIdRoute = PhraseProjectsProjectIdRouteImport.update({
   path: '/phrase-projects/$projectId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LexiconProjectsProjectIdRoute =
+  LexiconProjectsProjectIdRouteImport.update({
+    id: '/lexicon-projects/$projectId',
+    path: '/lexicon-projects/$projectId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FunctionProjectsProjectIdRoute =
   FunctionProjectsProjectIdRouteImport.update({
     id: '/function-projects/$projectId',
@@ -79,10 +92,12 @@ export interface FileRoutesByFullPath {
   '/concept-projects/$projectId': typeof ConceptProjectsProjectIdRoute
   '/docs/import': typeof DocsImportRoute
   '/function-projects/$projectId': typeof FunctionProjectsProjectIdRoute
+  '/lexicon-projects/$projectId': typeof LexiconProjectsProjectIdRoute
   '/phrase-projects/$projectId': typeof PhraseProjectsProjectIdRoute
   '/sentence-projects/$projectId': typeof SentenceProjectsProjectIdRoute
   '/concept-projects': typeof ConceptProjectsIndexRoute
   '/function-projects': typeof FunctionProjectsIndexRoute
+  '/lexicon-projects': typeof LexiconProjectsIndexRoute
   '/phrase-projects': typeof PhraseProjectsIndexRoute
   '/sentence-projects': typeof SentenceProjectsIndexRoute
 }
@@ -91,10 +106,12 @@ export interface FileRoutesByTo {
   '/concept-projects/$projectId': typeof ConceptProjectsProjectIdRoute
   '/docs/import': typeof DocsImportRoute
   '/function-projects/$projectId': typeof FunctionProjectsProjectIdRoute
+  '/lexicon-projects/$projectId': typeof LexiconProjectsProjectIdRoute
   '/phrase-projects/$projectId': typeof PhraseProjectsProjectIdRoute
   '/sentence-projects/$projectId': typeof SentenceProjectsProjectIdRoute
   '/concept-projects': typeof ConceptProjectsIndexRoute
   '/function-projects': typeof FunctionProjectsIndexRoute
+  '/lexicon-projects': typeof LexiconProjectsIndexRoute
   '/phrase-projects': typeof PhraseProjectsIndexRoute
   '/sentence-projects': typeof SentenceProjectsIndexRoute
 }
@@ -104,10 +121,12 @@ export interface FileRoutesById {
   '/concept-projects/$projectId': typeof ConceptProjectsProjectIdRoute
   '/docs/import': typeof DocsImportRoute
   '/function-projects/$projectId': typeof FunctionProjectsProjectIdRoute
+  '/lexicon-projects/$projectId': typeof LexiconProjectsProjectIdRoute
   '/phrase-projects/$projectId': typeof PhraseProjectsProjectIdRoute
   '/sentence-projects/$projectId': typeof SentenceProjectsProjectIdRoute
   '/concept-projects/': typeof ConceptProjectsIndexRoute
   '/function-projects/': typeof FunctionProjectsIndexRoute
+  '/lexicon-projects/': typeof LexiconProjectsIndexRoute
   '/phrase-projects/': typeof PhraseProjectsIndexRoute
   '/sentence-projects/': typeof SentenceProjectsIndexRoute
 }
@@ -118,10 +137,12 @@ export interface FileRouteTypes {
     | '/concept-projects/$projectId'
     | '/docs/import'
     | '/function-projects/$projectId'
+    | '/lexicon-projects/$projectId'
     | '/phrase-projects/$projectId'
     | '/sentence-projects/$projectId'
     | '/concept-projects'
     | '/function-projects'
+    | '/lexicon-projects'
     | '/phrase-projects'
     | '/sentence-projects'
   fileRoutesByTo: FileRoutesByTo
@@ -130,10 +151,12 @@ export interface FileRouteTypes {
     | '/concept-projects/$projectId'
     | '/docs/import'
     | '/function-projects/$projectId'
+    | '/lexicon-projects/$projectId'
     | '/phrase-projects/$projectId'
     | '/sentence-projects/$projectId'
     | '/concept-projects'
     | '/function-projects'
+    | '/lexicon-projects'
     | '/phrase-projects'
     | '/sentence-projects'
   id:
@@ -142,10 +165,12 @@ export interface FileRouteTypes {
     | '/concept-projects/$projectId'
     | '/docs/import'
     | '/function-projects/$projectId'
+    | '/lexicon-projects/$projectId'
     | '/phrase-projects/$projectId'
     | '/sentence-projects/$projectId'
     | '/concept-projects/'
     | '/function-projects/'
+    | '/lexicon-projects/'
     | '/phrase-projects/'
     | '/sentence-projects/'
   fileRoutesById: FileRoutesById
@@ -155,10 +180,12 @@ export interface RootRouteChildren {
   ConceptProjectsProjectIdRoute: typeof ConceptProjectsProjectIdRoute
   DocsImportRoute: typeof DocsImportRoute
   FunctionProjectsProjectIdRoute: typeof FunctionProjectsProjectIdRoute
+  LexiconProjectsProjectIdRoute: typeof LexiconProjectsProjectIdRoute
   PhraseProjectsProjectIdRoute: typeof PhraseProjectsProjectIdRoute
   SentenceProjectsProjectIdRoute: typeof SentenceProjectsProjectIdRoute
   ConceptProjectsIndexRoute: typeof ConceptProjectsIndexRoute
   FunctionProjectsIndexRoute: typeof FunctionProjectsIndexRoute
+  LexiconProjectsIndexRoute: typeof LexiconProjectsIndexRoute
   PhraseProjectsIndexRoute: typeof PhraseProjectsIndexRoute
   SentenceProjectsIndexRoute: typeof SentenceProjectsIndexRoute
 }
@@ -184,6 +211,13 @@ declare module '@tanstack/react-router' {
       path: '/phrase-projects'
       fullPath: '/phrase-projects'
       preLoaderRoute: typeof PhraseProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lexicon-projects/': {
+      id: '/lexicon-projects/'
+      path: '/lexicon-projects'
+      fullPath: '/lexicon-projects'
+      preLoaderRoute: typeof LexiconProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/function-projects/': {
@@ -212,6 +246,13 @@ declare module '@tanstack/react-router' {
       path: '/phrase-projects/$projectId'
       fullPath: '/phrase-projects/$projectId'
       preLoaderRoute: typeof PhraseProjectsProjectIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lexicon-projects/$projectId': {
+      id: '/lexicon-projects/$projectId'
+      path: '/lexicon-projects/$projectId'
+      fullPath: '/lexicon-projects/$projectId'
+      preLoaderRoute: typeof LexiconProjectsProjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/function-projects/$projectId': {
@@ -243,10 +284,12 @@ const rootRouteChildren: RootRouteChildren = {
   ConceptProjectsProjectIdRoute: ConceptProjectsProjectIdRoute,
   DocsImportRoute: DocsImportRoute,
   FunctionProjectsProjectIdRoute: FunctionProjectsProjectIdRoute,
+  LexiconProjectsProjectIdRoute: LexiconProjectsProjectIdRoute,
   PhraseProjectsProjectIdRoute: PhraseProjectsProjectIdRoute,
   SentenceProjectsProjectIdRoute: SentenceProjectsProjectIdRoute,
   ConceptProjectsIndexRoute: ConceptProjectsIndexRoute,
   FunctionProjectsIndexRoute: FunctionProjectsIndexRoute,
+  LexiconProjectsIndexRoute: LexiconProjectsIndexRoute,
   PhraseProjectsIndexRoute: PhraseProjectsIndexRoute,
   SentenceProjectsIndexRoute: SentenceProjectsIndexRoute,
 }

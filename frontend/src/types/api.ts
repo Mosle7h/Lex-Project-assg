@@ -2,6 +2,7 @@
 export type ApiResponse<T> = {
   data: T;
 };
+export * from "./lexiconProjects";
 
 export type PaginatedResponse<T> = ApiResponse<T[]> & {
   meta: {

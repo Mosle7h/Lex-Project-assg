@@ -28,10 +28,11 @@ router = APIRouter(prefix="/user", tags=["user"])
 async def read_user_me(current_user: Annotated[User, Depends(get_current_user)]) -> SuccessResponse[UserRead]:
     return SuccessResponse(data=UserRead.model_validate(current_user))
 
-
+from aralects.utils.auth import get_current_user
+...
 @router.get("/me-header")
 async def read_users_me_header(
-    current_user: Annotated[User, Depends(get_current_user_header)],
+    current_user: Annotated[User, Depends(get_current_user)],
 ) -> SuccessResponse[UserRead]:
     return SuccessResponse(data=UserRead.model_validate(current_user))
 
